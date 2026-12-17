@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#176b43">
+<title>Level 1 — Assessment 2 Revision Practice</title>
+<style>
+:root{--green:#176b43;--green2:#eaf5ee;--ink:#1f2937;--muted:#667085;--line:#d9e2dc;--bg:#f5f7f6;--white:#fff;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:var(--green);color:white;padding:24px 16px}header .inner,main{max-width:850px;margin:auto}h1{font-size:clamp(1.4rem,5vw,2rem);line-height:1.2;margin:0 0 8px}header p{margin:0;opacity:.94}
+main{padding:16px 12px 40px}.intro,.question,.results{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px #142a1a08}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}label.field{font-size:.9rem;color:var(--muted)}input[type=text]{width:100%;padding:12px;border:1px solid #b9c7bf;border-radius:9px;font:inherit;margin-top:4px}
+.progressrow{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.9rem;margin:10px 0}.progress{height:7px;background:#e2e8e4;border-radius:9px;overflow:hidden}.progress>div{height:100%;width:0;background:var(--green);transition:width .15s}
+.section-title{font-size:1.15rem;margin:24px 0 10px;color:var(--green)}.section-note{font-size:.9rem;color:var(--muted);margin:-5px 0 12px}
+.qtop{display:flex;gap:10px;align-items:flex-start}.number{display:inline-grid;place-items:center;flex:0 0 34px;height:34px;border-radius:9px;background:var(--green2);color:var(--green);font-weight:800}.qtext{font-weight:650;margin:3px 0 12px}
+.options{display:grid;gap:8px}.option{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;min-height:44px}.option:has(input:checked){background:var(--green2);border-color:var(--green)}.option input{margin-top:5px;accent-color:var(--green);transform:scale(1.15)}.letter{font-weight:700;color:var(--green);min-width:18px}
+button{border:0;border-radius:10px;background:var(--green);color:white;padding:13px 18px;font:700 1rem inherit;cursor:pointer;min-height:48px}button.secondary{background:white;color:var(--green);border:1px solid var(--green)}button:focus-visible,.option:focus-within{outline:3px solid #94c9aa;outline-offset:2px}.actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.results h2{margin-top:0}.score{font-size:2rem;font-weight:800;color:var(--green)}.feedback{margin-top:12px}.feedback details{border-top:1px solid var(--line);padding:10px 0}.correct{color:#067647}.incorrect{color:var(--red)}.small{font-size:.88rem;color:var(--muted)}.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 16px 30px}
+@media(max-width:520px){.fields{grid-template-columns:1fr}.intro,.question,.results{padding:13px}.actions button{flex:1 1 100%}.option{padding:12px}}
+</style>
+</head>
+<body>
+<header><div class="inner"><h1>Assessment 2 Revision — Version A</h1><p>Level 1 Basic Skills · Online multiple-choice practice</p></div></header>
+<main>
+<section class="intro">
+<strong>How to use this practice paper</strong>
+<p>Enter your name if you wish, answer the questions, then tap <b>Submit answers</b> to see your result and review the correct answers.</p>
+<p class="small">Listening questions 1–10 are included for practice, but are not scored because the source PDF does not include the listening audio or answer key. Your automatic score is out of 50.</p>
+<div class="fields">
+<label class="field">Student name (optional)<input type="text" id="studentName" placeholder="Enter your name" autocomplete="name"></label>
+<label class="field">Student ID (optional)<input type="text" id="studentId" placeholder="Enter your student ID"></label>
+</div>
+<div class="progressrow"><span id="answeredCount">0 of 60 answered</span><span id="percent">0%</span></div><div class="progress"><div id="progressBar"></div></div>
+</section>
+<form id="quiz"></form>
+<div class="actions" id="submitActions"><button type="button" id="submitBtn">Submit answers</button><button type="button" class="secondary" id="clearBtn">Clear all answers</button></div>
+<section id="results" class="results hidden" aria-live="polite"></section>
+</main>
+<footer>Practice paper based on the uploaded “Assessment 2 Revision – Version A” PDF.</footer>
+<script>
+const questions = [{"n":1,"section":"Listening","q":"Where does Maya live?","options":["Morocco","Singapore","Japan","the UK"],"answer":null},{"n":2,"section":"Listening","q":"What is near Maya's university?","options":["a hospital and a factory","a beach and a train station","a famous shopping centre and a park","a market and old streets"],"answer":null},{"n":3,"section":"Listening","q":"What does Maya NOT eat a lot of?","options":["rice","vegetables","fish","red meat"],"answer":null},{"n":4,"section":"Listening","q":"What does Maya drink?","options":["coffee and juice","water and green tea","tea with milk and sugar","juice and coffee"],"answer":null},{"n":5,"section":"Listening","q":"How does Maya get to university?","options":["she drives","she takes a bus","she walks","she takes a train"],"answer":null},{"n":6,"section":"Listening","q":"How often does Maya buy clothes?","options":["twice a week","every day","twice a year","once a month"],"answer":null},{"n":7,"section":"Listening","q":"Where is Omar from?","options":["Singapore","Dubai","Marrakesh","London"],"answer":null},{"n":8,"section":"Listening","q":"What is near Omar's home?","options":["tall buildings and a park","an interesting market and old streets","a shopping centre and a hospital","a beach and a hotel"],"answer":null},{"n":9,"section":"Listening","q":"How does Omar get to work?","options":["he drives","he walks","he takes a bus","he goes by train"],"answer":null},{"n":10,"section":"Listening","q":"How does Omar pay?","options":["by card","on the internet","with euros","with cash"],"answer":null},{"n":11,"section":"Reading","q":"How is Dubai described in the passage?","options":["small and cheap","old and quiet","big and famous","cold and busy"],"answer":2},{"n":12,"section":"Reading","q":"What is near the university?","options":["a factory and a hospital","a train station and old streets","a market and a hotel","a shopping centre, a park and a beach"],"answer":3},{"n":13,"section":"Reading","q":"What do students eat a lot of?","options":["rice and vegetables","fish and meat","bread and cheese","fruit and coffee"],"answer":0},{"n":14,"section":"Reading","q":"What do students NOT eat a lot of?","options":["vegetables","fish","juice","red meat"],"answer":3},{"n":15,"section":"Reading","q":"What do a lot of students drink?","options":["coffee with milk and sugar","water and juice","green tea with sugar","juice with milk"],"answer":1},{"n":16,"section":"Reading","q":"How often do students buy clothes and shoes?","options":["twice a week","every day","once a month","once a year"],"answer":2},{"n":17,"section":"Reading","q":"How do most students pay?","options":["with cash","at the market","on the internet","by card"],"answer":3},{"n":18,"section":"Reading","q":"How much do students spend on clothes every month?","options":["five hundred pounds","one thousand dirhams","five hundred dirhams","two hundred dollars"],"answer":2},{"n":19,"section":"Reading","q":"What does the university have?","options":["a beach and a park","a hotel and a restaurant","a factory and an airport","a library and new classrooms"],"answer":3},{"n":20,"section":"Reading","q":"How do students feel?","options":["tired and not well","fine","hungry","great and very busy"],"answer":1},{"n":21,"section":"Vocabulary","q":"Which word means ‘a place outside where people buy and sell food and other things’?","options":["a factory","a market","a hospital","an airport"],"answer":1},{"n":22,"section":"Vocabulary","q":"‘She _____ to bed late every day.’ Choose the correct word.","options":["has","eats","gets up","goes"],"answer":3},{"n":23,"section":"Vocabulary","q":"What does ‘healthy’ mean?","options":["very tired","not busy","in good health, not ill","very hungry"],"answer":2},{"n":24,"section":"Vocabulary","q":"‘I _____ by card at the shopping centre.’ Choose the correct word.","options":["go","spend","buy","pay"],"answer":3},{"n":25,"section":"Vocabulary","q":"Which currency is used in Europe?","options":["dirhams","riyals","euros","pounds"],"answer":2},{"n":26,"section":"Vocabulary","q":"What does ‘go shopping’ mean?","options":["to sell things","to visit shops to buy things","to spend money on food only","to drive to work"],"answer":1},{"n":27,"section":"Vocabulary","q":"‘There are some _____ buildings in the city.’ (= very high)","options":["tall","busy","famous","old"],"answer":0},{"n":28,"section":"Vocabulary","q":"‘I _____ a lot of money on clothes.’ Choose the correct word.","options":["buy","go","spend","pay"],"answer":2},{"n":29,"section":"Vocabulary","q":"What does ‘twice a week’ mean?","options":["every day","every two weeks","one time every week","two times every week"],"answer":3},{"n":30,"section":"Vocabulary","q":"‘He _____ up at seven o'clock.’ Choose the correct word.","options":["goes","gets","drives","has"],"answer":1},{"n":31,"section":"Vocabulary","q":"Which word means ‘a small computer you can carry around’?","options":["a watch","a newspaper","a bank card","a laptop"],"answer":3},{"n":32,"section":"Vocabulary","q":"‘The hotel is _____ the park and the restaurant.’ (= in the middle of two things)","options":["between","near","next to","on"],"answer":0},{"n":33,"section":"Vocabulary","q":"What does ‘not well’ mean?","options":["not busy","feeling great","feeling ill or sick","very hungry"],"answer":2},{"n":34,"section":"Vocabulary","q":"‘She buys shoes _____ the internet.’ Choose the correct word.","options":["at","on","in","for"],"answer":1},{"n":35,"section":"Vocabulary","q":"What is ‘a newspaper’?","options":["a card you use to pay","a small mobile phone","a type of food","a thing you read every day with news"],"answer":3},{"n":36,"section":"Vocabulary","q":"‘I live near _____ airport.’ Choose the correct article.","options":["some","an","a","it"],"answer":1},{"n":37,"section":"Vocabulary","q":"What does ‘tired’ mean?","options":["you need food","you are very busy","you feel great","you need to rest"],"answer":3},{"n":38,"section":"Vocabulary","q":"‘_____ are some restaurants near the park.’ Choose the correct word.","options":["It","Is","There","They"],"answer":2},{"n":39,"section":"Vocabulary","q":"Which word describes a city that a lot of people know about?","options":["famous","tall","old","busy"],"answer":0},{"n":40,"section":"Vocabulary","q":"‘He _____ a newspaper twice a week.’ Choose the correct word.","options":["buys","pays","spends","goes"],"answer":0},{"n":41,"section":"Grammar / Language Focus","q":"Choose the correct sentence.","options":["She have a laptop.","He have a watch.","I do not eat meat.","She does not eats fish."],"answer":2},{"n":42,"section":"Grammar / Language Focus","q":"‘There _____ a hospital near the park.’","options":["is","are","am","be"],"answer":0},{"n":43,"section":"Grammar / Language Focus","q":"‘How many T-shirts _____ you have?’","options":["is","does","are","do"],"answer":3},{"n":44,"section":"Grammar / Language Focus","q":"‘She _____ not drive to work.’","options":["do","does","is","am"],"answer":1},{"n":45,"section":"Grammar / Language Focus","q":"Choose the correct sentence.","options":["A lot of people eats fish.","Some people drinks juice.","Not a lot of people drink green tea.","They goes to bed early."],"answer":2},{"n":46,"section":"Grammar / Language Focus","q":"‘I go shopping _____ a week.’","options":["twice","one","month","spend"],"answer":0},{"n":47,"section":"Grammar / Language Focus","q":"‘The library is _____ the train station and the park.’","options":["in","right","on","between"],"answer":3},{"n":48,"section":"Grammar / Language Focus","q":"Choose the correct sentence.","options":["He buy a video game once a month.","She buys clothes twice a year.","They buys shoes on the internet.","He buys a video game once month."],"answer":1},{"n":49,"section":"Grammar / Language Focus","q":"‘How much _____ this tablet?’","options":["are","do","is","have"],"answer":2},{"n":50,"section":"Grammar / Language Focus","q":"‘There _____ some hotels near the beach.’","options":["is","am","be","are"],"answer":3},{"n":51,"section":"Grammar / Language Focus","q":"Choose the correct sentence.","options":["It is an old city.","It is a old city.","It is an old cities.","It are a old city."],"answer":0},{"n":52,"section":"Grammar / Language Focus","q":"‘She _____ a newspaper once a week.’","options":["buy","buys","buying","is buy"],"answer":1},{"n":53,"section":"Grammar / Language Focus","q":"‘How _____ do you go shopping?’","options":["much","many","often","is"],"answer":2},{"n":54,"section":"Grammar / Language Focus","q":"Choose the correct sentence.","options":["I does not eat bread.","He do not eat cheese.","She does not eats fish.","They do not drink juice."],"answer":3},{"n":55,"section":"Grammar / Language Focus","q":"‘_____ people in this city drink green tea. (95%)’","options":["A lot of","Not a lot of","Some","None of"],"answer":0},{"n":56,"section":"Grammar / Language Focus","q":"‘The shop is _____ Baker Street.’","options":["at","on","in","of"],"answer":1},{"n":57,"section":"Grammar / Language Focus","q":"Choose the correct sentence.","options":["I go shopping twice week.","She buy clothes once a month.","He buys a video game once year.","I buy a newspaper once a day."],"answer":3},{"n":58,"section":"Grammar / Language Focus","q":"‘I'm _____.’ (= I need food)","options":["tired","busy","hungry","fine"],"answer":2},{"n":59,"section":"Grammar / Language Focus","q":"Choose the correct sentence about There is / There are.","options":["There are some tall buildings in the city.","There is some tall buildings.","There are a tall building.","There is tall buildings."],"answer":0},{"n":60,"section":"Grammar / Language Focus","q":"‘I spend _____ dollars on clothes every month.’ (= 100)","options":["thousand","a hundred","million","a week"],"answer":1}];
+const quiz = document.getElementById('quiz');
+const letters = ['A','B','C','D'];
+let submitted = false;
+let answers = {};
+const sections = [...new Set(questions.map(q=>q.section))];
+for (const section of sections) {
+  const title = document.createElement('h2'); title.className='section-title';
+  const start = questions.find(q=>q.section===section).n;
+  const end = questions.filter(q=>q.section===section).slice(-1)[0].n;
+  title.textContent = `SECTION: ${section.toUpperCase()} (Questions ${start}–${end})`;
+  quiz.appendChild(title);
+  if(section==='Listening'){
+    const note=document.createElement('p');note.className='section-note';note.textContent='Choose your answers. These 10 questions are not included in the automatic score.';quiz.appendChild(note);
+  }
+  for (const q of questions.filter(x=>x.section===section)) {
+    const card=document.createElement('section');card.className='question';card.id=`q${q.n}`;
+    const top=document.createElement('div');top.className='qtop';
+    const num=document.createElement('span');num.className='number';num.textContent=q.n;
+    const body=document.createElement('div');body.style.flex='1';
+    const text=document.createElement('p');text.className='qtext';text.textContent=q.q;body.appendChild(text);
+    const opts=document.createElement('div');opts.className='options';
+    q.options.forEach((opt,i)=>{
+      const label=document.createElement('label');label.className='option';
+      const input=document.createElement('input');input.type='radio';input.name=`q${q.n}`;input.value=i;
+      input.addEventListener('change',()=>{answers[q.n]=i;updateProgress();});
+      const letter=document.createElement('span');letter.className='letter';letter.textContent=letters[i]+')';
+      const content=document.createElement('span');content.textContent=opt;
+      label.append(input,letter,content);opts.appendChild(label);
+    });
+    body.appendChild(opts);top.append(num,body);card.appendChild(top);quiz.appendChild(card);
+  }
+}
+function updateProgress(){
+ const count=Object.keys(answers).length;document.getElementById('answeredCount').textContent=`${count} of 60 answered`;
+ document.getElementById('percent').textContent=`${Math.round(count/60*100)}%`;
+ document.getElementById('progressBar').style.width=`${count/60*100}%`;
+}
+document.getElementById('submitBtn').addEventListener('click',()=>{
+ submitted=true;
+ const graded=questions.filter(q=>q.answer!==null);
+ const correct=graded.filter(q=>answers[q.n]===q.answer).length;
+ const missing=questions.length-Object.keys(answers).length;
+ const name=document.getElementById('studentName').value.trim();
+ const result=document.getElementById('results');result.classList.remove('hidden');
+ result.innerHTML='';
+ const h=document.createElement('h2');h.textContent='Your practice result';result.appendChild(h);
+ if(name){const p=document.createElement('p');p.textContent=`Student: ${name}`;result.appendChild(p)}
+ const score=document.createElement('div');score.className='score';score.textContent=`${correct} / ${graded.length}`;result.appendChild(score);
+ const summary=document.createElement('p');summary.textContent=`You answered ${Object.keys(answers).length} of 60 questions. ${missing} question${missing===1?'':'s'} left unanswered. Listening questions are not scored.`;result.appendChild(summary);
+ const details=document.createElement('div');details.className='feedback';
+ const dh=document.createElement('h3');dh.textContent='Answer review';details.appendChild(dh);
+ for(const q of questions){
+   const d=document.createElement('details');
+   const s=document.createElement('summary');s.textContent=`Question ${q.n} · ${q.answer===null?'Not scored':(answers[q.n]===q.answer?'Correct':'Review answer')}`;
+   if(q.answer!==null)s.className=answers[q.n]===q.answer?'correct':'incorrect';
+   d.appendChild(s);
+   const p=document.createElement('p');p.textContent=q.answer===null?'This question is not scored because the PDF does not provide the listening answer key.':`Correct answer: ${letters[q.answer]}) ${q.options[q.answer]}`;d.appendChild(p);
+   if(answers[q.n]!==undefined){const yours=document.createElement('p');yours.textContent=`Your answer: ${letters[answers[q.n]]}) ${q.options[answers[q.n]]}`;d.appendChild(yours)}
+   details.appendChild(d);
+ }
+ result.appendChild(details);result.scrollIntoView({behavior:'smooth',block:'start'});
+ document.getElementById('submitBtn').textContent='Update result';
+});
+document.getElementById('clearBtn').addEventListener('click',()=>{
+ if(!confirm('Clear all answers and start again?'))return;
+ answers={};submitted=false;quiz.querySelectorAll('input[type=radio]').forEach(i=>i.checked=false);
+ document.getElementById('results').classList.add('hidden');document.getElementById('results').innerHTML='';
+ document.getElementById('submitBtn').textContent='Submit answers';updateProgress();window.scrollTo({top:0,behavior:'smooth'});
+});
+</script>
+</body>
+</html>
